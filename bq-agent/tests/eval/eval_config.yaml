@@ -1,0 +1,17 @@
+metrics_to_run:
+  - custom_response_quality
+  - called_find_similar_bugs
+
+thresholds:
+  custom_response_quality: 4
+  called_find_similar_bugs: 1.0
+
+custom_metrics:
+  - name: custom_response_quality
+    custom_function_file: response_quality.py
+  - name: called_find_similar_bugs
+    custom_function: |
+      def evaluate(instance):
+          trace_text = str(instance.get("agent_data") or "")
+          called = "find_similar_bugs" in trace_text
+          return {"score": 1.0 if called else 0.0}

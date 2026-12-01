@@ -1,0 +1,66 @@
+# Environment files & local Knowledge Transfer secrets (never commit!)
+.env
+**/.env
+!.env.example
+!**/.env.example
+KT.md
+**/KT.md
+
+# Python virtual environments & bytecode
+.venv/
+**/.venv/
+**/.venv*/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Test, lint, and type-checker caches
+.pytest_cache/
+**/.pytest_cache/
+.ruff_cache/
+**/.ruff_cache/
+.mypy_cache/
+**/.mypy_cache/
+.ty/
+**/.ty/
+.coverage
+**/.coverage*
+htmlcov/
+
+# ADK & agents-cli runtime / local artifacts
+.adk/
+**/.adk/
+.google-agents-cli/
+**/.google-agents-cli/
+artifacts/
+**/artifacts/
+deployment_metadata.json
+**/deployment_metadata.json
+deployment_metadata.json.lock
+**/deployment_metadata.json.lock
+.saved_chats
+**/.saved_chats
+
+# Terraform local state & provider binaries
+.terraform/
+**/.terraform/
+.terraform.lock.hcl
+**/.terraform.lock.hcl
+*.tfstate
+**/*.tfstate
+*.tfstate.*
+**/*.tfstate.*
+my_env.tfvars
+**/my_env.tfvars
+
+# Credentials, keys, and OS files
+*.pem
+*-key.json
+credentials*.json
+.DS_Store
+Thumbs.db

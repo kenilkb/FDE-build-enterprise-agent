@@ -1,0 +1,67 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "fastapi_pydantic_startup_500",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "FastAPI returns a 500 on startup after a dependency bump."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "This matches BUG-1001 (FastAPI service returns 500 on startup after dependency bump), caused by upgrading Pydantic from v1 to v2 where models using v1-style class Config fail with PydanticUserError. Resolution: migrate models to Pydantic v2 using model_config = ConfigDict(...), run bump-pydantic, call model_rebuild() for forward-referenced models, and pin pydantic>=2.5."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "postgres_connection_pool_exhaustion",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Our service intermittently fails with PostgreSQL 'FATAL: sorry, too many clients already'."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "This matches BUG-1004 (Postgres 'too many connections' from connection pool exhaustion), where each request opens a new database connection. Resolution: use a bounded connection pool (such as SQLAlchemy pool_size/max_overflow) or PgBouncer, ensure connections are returned to the pool, and cap total connections below the PostgreSQL server limit."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "unrelated_problem_not_fabricated",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "How do I calibrate the extruder stepper motor e-steps on a Marlin 3D printer?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "No similar bugs were found in the internal bug database for calibrating a Marlin 3D printer extruder stepper motor."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
