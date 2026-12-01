@@ -1,10 +1,13 @@
-# Environment files & local Knowledge Transfer secrets (never commit!)
+# Environment files & local Knowledge Transfer bundles (never commit!)
 .env
 **/.env
 !.env.example
 !**/.env.example
 KT.md
 **/KT.md
+kt.zip
+*.zip
+SELF_CONTAINED_DEPLOYMENT_GUIDE.md
 
 # Python virtual environments & bytecode
 .venv/
